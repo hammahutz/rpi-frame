@@ -3,7 +3,11 @@ target/
 .gitignore
 .vscode/
 .idea/
-.env
 .DS_Store
 deploy/*
 !deploy/compose.yaml
+
+# Environment
+.env
+.env.*
+!.env.example
