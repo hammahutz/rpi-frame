@@ -3,7 +3,6 @@ use std::error::Error;
 use std::net::{AddrParseError, Ipv4Addr, SocketAddrV4};
 use std::num::ParseIntError;
 
-use console::style;
 use tracing::info;
 
 pub struct Config {
@@ -67,8 +66,7 @@ pub fn load() -> Result<Config, ConfigError> {
     let app_env = std::env::var("APP_ENV")?;
     let host = std::env::var("HOST")?.parse::<Ipv4Addr>()?;
     let port: u16 = std::env::var("PORT")?.parse()?;
-    info!("{} env file loaded", style("OK").green().bold());
-    println!("{} env file loaded", style("OK").green().bold());
+    info!("Env file loaded");
 
     Ok(Config {
         app_env,

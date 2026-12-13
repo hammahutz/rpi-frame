@@ -45,6 +45,7 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(app_config.server)
         .await
         .unwrap();
+    info!("Server address: {}", app_config.server.to_string());
     info!("Listening to requests...");
     axum::serve(listener, app).await.unwrap();
 }
