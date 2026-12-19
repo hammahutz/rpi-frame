@@ -1,0 +1,23 @@
+
+### Hämta alla användare
+GET localhost:3000
+Accept: application/json
+
+
+### Hämta en användare
+GET localhost:3000/users
+Accept: application/json
+
+### Skapa användare
+POST localhost:3000/users
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "username": "testuser",
+  "email": "test@example.com"
+}
+
+
+
+

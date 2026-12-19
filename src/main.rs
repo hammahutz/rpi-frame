@@ -1,6 +1,8 @@
 mod config;
+mod nextcloud;
 
 use axum::{Router, routing::get};
+use reqwest::Client;
 use tracing::{error, info};
 
 #[tokio::main]
@@ -48,4 +50,8 @@ async fn main() {
     info!("Server address: {}", app_config.server.to_string());
     info!("Listening to requests...");
     axum::serve(listener, app).await.unwrap();
+}
+
+async fn fetch_image() -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+    todo!();
 }
