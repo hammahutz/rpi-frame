@@ -1,10 +1,34 @@
-use reqwest::Client;
+pub struct NextcloudClient {
+    clinet: reqwest::Client,
+    base_url: String,
+    username: String,
+    password: String,
+}
 
-pub async fn nextcloud_fetch_image(
-    client: &Client,
-    username: &str,
-    app_password: &str,
-    image_path: &str,
-) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
-    todo!();
+impl NextcloudClient {
+    pub fn new(base_url: String, username: String, password: String) -> Self {
+        Self {
+            clinet: reqwest::Client::new(),
+            base_url,
+            username,
+            password,
+        }
+    }
+
+    pub async fn get_file(&self, image: &str) -> Result<bytes::Bytes, reqwest::Error> {
+        let url = format!(
+            "{}/remote.php/dav/files/{}/Photos/{}.jpg",
+            self.base_url, self.username, image
+        );
+
+        let respones = self
+            .clinet
+            .get(url)
+            .basic_auth(&self.username, Some(&self.password))
+            .send()
+            .await?
+            .error_for_status()?;
+
+        respones.bytes().await
+    }
 }

@@ -18,6 +18,7 @@ Content-Type: application/json
   "email": "test@example.com"
 }
 
-
-
+### Hämta en bild
+GET localhost:3000/images/Frog
+Accept: image/jpeg
 

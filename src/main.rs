@@ -1,9 +1,10 @@
 mod api;
 mod clients;
 mod config;
+pub mod errors;
+mod service;
 
-use axum::{Router, routing::get};
-use reqwest::Client;
+use axum::Router;
 use tracing::{error, info};
 
 #[tokio::main]
@@ -21,7 +22,15 @@ async fn main() {
         }
     };
 
-    let app = Router::new().merge(api::router());
+    let nextcloud = clients::NextcloudClient::new(
+        app_config.nextcloud_url,
+        app_config.nextcloud_user,
+        app_config.nextcloud_password,
+    );
+
+    let state = api::AppState::new(nextcloud);
+
+    let app = Router::new().merge(api::routes()).with_state(state);
 
     let listener = tokio::net::TcpListener::bind(app_config.server)
         .await

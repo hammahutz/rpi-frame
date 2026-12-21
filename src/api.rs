@@ -1,28 +1,22 @@
-use axum::{Router, routing::get};
-use tracing::info;
+pub mod routes;
 
-async fn index() -> &'static str {
-    info!(endpoint = "/", method = "GET", "Request received");
-    "Home"
-}
-async fn about() -> &'static str {
-    info!(endpoint = "/about", method = "GET", "Request received");
-    "About"
-}
+use std::sync::Arc;
 
-async fn list_users() -> &'static str {
-    info!(endpoint = "/users", method = "GET", "Request received");
-    "List users"
+use crate::clients::NextcloudClient;
+
+#[derive(Clone)]
+pub struct AppState {
+    pub nextcloud: Arc<NextcloudClient>,
 }
 
-async fn create_users() -> &'static str {
-    info!(endpoint = "/users", method = "POST", "Request received");
-    "Create users"
+impl AppState {
+    pub fn new(nextcloud: NextcloudClient) -> Self {
+        Self {
+            nextcloud: Arc::new(nextcloud),
+        }
+    }
 }
 
-pub fn router() -> Router {
-    Router::new()
-        .route("/", get(index))
-        .route("/users", get(list_users).post(create_users))
-        .route("/about", get(about))
+pub fn routes() -> axum::Router<AppState> {
+    routes::router()
 }
