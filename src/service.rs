@@ -6,3 +6,7 @@ pub async fn get_image(
 ) -> Result<bytes::Bytes, reqwest::Error> {
     client.get_file(image).await
 }
+
+pub async fn list_image(client: &NextcloudClient) -> Result<String, reqwest::Error> {
+    client.get_list().await
+}

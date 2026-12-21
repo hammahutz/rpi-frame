@@ -12,4 +12,5 @@ pub fn router() -> Router<AppState> {
         .route("/users", get(users::list_users).post(users::create_users))
         .route("/about", get(home::about))
         .route("/images/{path}", get(images::get_image))
+        .route("/images/list", get(images::get_image_list))
 }

@@ -22,3 +22,6 @@ Content-Type: application/json
 GET localhost:3000/images/Frog
 Accept: image/jpeg
 
+### Hämta lista på hela photos mappen
+GET localhost:3000/images/list
+Accept: application/xml; charset=utf-8; 
